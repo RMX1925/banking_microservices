@@ -1,0 +1,415 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.banking:transaction-service >-------------------
+[INFO] Building Transaction Service 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.3.0:run (default-cli) > test-compile @ transaction-service >>>
+[INFO] 
+[INFO] --- build-helper:3.4.0:add-source (add-source) @ transaction-service ---
+[INFO] Source directory: /Users/krishnasuryavanshi/Documents/SpringBoot/banking-microservices/transaction-service/target/generated-sources/annotations added.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ transaction-service ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ transaction-service ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 30 source files with javac [debug target 21] to target/classes
+[WARNING] Implicitly compiled files were not subject to annotation processing.
+  Use -implicit to specify a policy for implicit compilation.
+[INFO] 
+[INFO] --- build-helper:3.4.0:add-test-source (add-test-source) @ transaction-service ---
+[INFO] Test Source directory: /Users/krishnasuryavanshi/Documents/SpringBoot/banking-microservices/transaction-service/target/generated-sources/annotations added.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ transaction-service ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ transaction-service ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 4 source files with javac [debug target 21] to target/test-classes
+[WARNING] The following options were not recognized by any processor: '[mapstruct.defaultComponentModel]'
+[INFO] 
+[INFO] <<< spring-boot:3.3.0:run (default-cli) < test-compile @ transaction-service <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.3.0:run (default-cli) @ transaction-service ---
+[INFO] Attaching agents: []
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2025-06-22T19:57:19.329+05:30  INFO 79240 --- [transaction-service] [           main] c.b.t.TransactionServiceApplication      : Starting TransactionServiceApplication using Java 21.0.5 with PID 79240 (/Users/krishnasuryavanshi/Documents/SpringBoot/banking-microservices/transaction-service/target/classes started by krishnasuryavanshi in /Users/krishnasuryavanshi/Documents/SpringBoot/banking-microservices/transaction-service)
+2025-06-22T19:57:19.330+05:30  INFO 79240 --- [transaction-service] [           main] c.b.t.TransactionServiceApplication      : The following 1 profile is active: "dev"
+2025-06-22T19:57:19.839+05:30  INFO 79240 --- [transaction-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-06-22T19:57:19.907+05:30  INFO 79240 --- [transaction-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 66 ms. Found 1 JPA repository interface.
+2025-06-22T19:57:20.035+05:30  INFO 79240 --- [transaction-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=09861554-9603-3dcc-8f83-8c291032b1d2
+2025-06-22T19:57:20.211+05:30  WARN 79240 --- [transaction-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2025-06-22T19:57:20.213+05:30  WARN 79240 --- [transaction-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2025-06-22T19:57:20.362+05:30  INFO 79240 --- [transaction-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+2025-06-22T19:57:20.367+05:30  INFO 79240 --- [transaction-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-06-22T19:57:20.367+05:30  INFO 79240 --- [transaction-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2025-06-22T19:57:20.395+05:30  INFO 79240 --- [transaction-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-06-22T19:57:20.395+05:30  INFO 79240 --- [transaction-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1041 ms
+2025-06-22T19:57:20.461+05:30  INFO 79240 --- [transaction-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-06-22T19:57:20.551+05:30  INFO 79240 --- [transaction-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:transactiondb user=SA
+2025-06-22T19:57:20.552+05:30  INFO 79240 --- [transaction-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-06-22T19:57:20.557+05:30  INFO 79240 --- [transaction-service] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:transactiondb'
+2025-06-22T19:57:20.677+05:30  INFO 79240 --- [transaction-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-06-22T19:57:20.701+05:30  INFO 79240 --- [transaction-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2025-06-22T19:57:20.714+05:30  INFO 79240 --- [transaction-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-06-22T19:57:20.829+05:30  INFO 79240 --- [transaction-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-06-22T19:57:20.848+05:30  WARN 79240 --- [transaction-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-06-22T19:57:21.215+05:30  INFO 79240 --- [transaction-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-06-22T19:57:21.230+05:30  INFO 79240 --- [transaction-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-06-22T19:57:21.390+05:30  INFO 79240 --- [transaction-service] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-06-22T19:57:21.730+05:30  WARN 79240 --- [transaction-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-06-22T19:57:21.786+05:30  INFO 79240 --- [transaction-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'account-service' URL not provided. Will try picking an instance via load-balancing.
+2025-06-22T19:57:21.830+05:30  INFO 79240 --- [transaction-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'logging-service' URL not provided. Will try picking an instance via load-balancing.
+2025-06-22T19:57:21.873+05:30  WARN 79240 --- [transaction-service] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: b9caaecd-c59d-4f00-bd7f-0d4bf7c90f42
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-06-22T19:57:21.887+05:30  INFO 79240 --- [transaction-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-06-22T19:57:22.155+05:30  INFO 79240 --- [transaction-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2025-06-22T19:57:22.220+05:30  INFO 79240 --- [transaction-service] [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@749a3925, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@214c51eb, org.springframework.security.web.context.SecurityContextHolderFilter@bfe3907, org.springframework.security.web.header.HeaderWriterFilter@463d48b2, org.springframework.web.filter.CorsFilter@4cbeae45, org.springframework.security.web.authentication.logout.LogoutFilter@435df9a1, com.banking.transaction.config.JwtAuthenticationFilter@19924f15, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@768a4fe, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2b710d92, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@22b0f013, org.springframework.security.web.session.SessionManagementFilter@2b728f15, org.springframework.security.web.access.ExceptionTranslationFilter@6b7d4670, org.springframework.security.web.access.intercept.AuthorizationFilter@3ebb8383]
+2025-06-22T19:57:22.517+05:30  INFO 79240 --- [transaction-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2025-06-22T19:57:22.539+05:30  WARN 79240 --- [transaction-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2025-06-22T19:57:22.575+05:30  INFO 79240 --- [transaction-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2025-06-22T19:57:22.622+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2025-06-22T19:57:22.625+05:30  INFO 79240 --- [transaction-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T19:57:22.634+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2025-06-22T19:57:22.634+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2025-06-22T19:57:22.634+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2025-06-22T19:57:22.634+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2025-06-22T19:57:22.634+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2025-06-22T19:57:22.634+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2025-06-22T19:57:22.634+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2025-06-22T19:57:22.816+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2025-06-22T19:57:22.817+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2025-06-22T19:57:22.818+05:30  INFO 79240 --- [transaction-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2025-06-22T19:57:22.819+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1750602442819 with initial instances count: 2
+2025-06-22T19:57:22.824+05:30  INFO 79240 --- [transaction-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application TRANSACTION-SERVICE with eureka with status UP
+2025-06-22T19:57:22.824+05:30  INFO 79240 --- [transaction-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1750602442824, current=UP, previous=STARTING]
+2025-06-22T19:57:22.825+05:30  INFO 79240 --- [transaction-service] [nfoReplicator-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TRANSACTION-SERVICE/192.168.0.118:transaction-service:8083: registering service...
+2025-06-22T19:57:22.830+05:30  INFO 79240 --- [transaction-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+2025-06-22T19:57:22.830+05:30  INFO 79240 --- [transaction-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8083
+2025-06-22T19:57:22.843+05:30  INFO 79240 --- [transaction-service] [           main] c.b.t.TransactionServiceApplication      : Started TransactionServiceApplication in 3.685 seconds (process running for 3.85)
+2025-06-22T19:57:22.844+05:30  INFO 79240 --- [transaction-service] [nfoReplicator-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TRANSACTION-SERVICE/192.168.0.118:transaction-service:8083 - registration status: 204
+2025-06-22T19:57:25.491+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-06-22T19:57:25.491+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-06-22T19:57:25.493+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-06-22T20:01:46.457+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Request: POST /api/transactions/deposit - Account: 1, Amount: [250.00]
+2025-06-22T20:01:46.463+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : 🚀 STARTING: TransactionService.deposit() with params: [1, amount=[AMOUNT_MASKED]]
+2025-06-22T20:01:46.464+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : ℹ️  Processing deposit transaction for account: 1
+2025-06-22T20:01:46.467+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.467+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.467+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.467+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.467+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.467+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.540+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : ℹ️  Calling account service to credit account: 1
+2025-06-22T20:01:46.540+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.540+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.604+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : ℹ️  Account service call successful - account credited
+2025-06-22T20:01:46.605+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.605+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.606+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : ✅ SUCCESS: TransactionService.deposit() completed in 143ms - Result: [Deposit completed]
+2025-06-22T20:01:46.606+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : 🏦 BANKING_EVENT: DEPOSIT_COMPLETED | User: TXN*** | Deposit transaction processed successfully
+2025-06-22T20:01:46.607+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.607+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.607+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.607+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.616+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-5] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Response: 201 CREATED - Deposit successful, Transaction ID: 1
+2025-06-22T20:01:46.617+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:46.617+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.962+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Request: POST /api/transactions/withdraw - Account: 1, Amount: [100.00]
+2025-06-22T20:01:53.963+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : 🚀 STARTING: TransactionService.withdraw() with params: [1, amount=[AMOUNT_MASKED]]
+2025-06-22T20:01:53.964+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : ℹ️  Processing withdrawal transaction for account: 1
+2025-06-22T20:01:53.964+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.964+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.964+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.964+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.964+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.964+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.970+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : ℹ️  Calling account service to debit account: 1
+2025-06-22T20:01:53.970+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:53.970+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.028+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : ℹ️  Account service call successful - account debited
+2025-06-22T20:01:54.028+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : ✅ SUCCESS: TransactionService.withdraw() completed in 65ms - Result: [Withdrawal completed]
+2025-06-22T20:01:54.028+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : 🏦 BANKING_EVENT: WITHDRAWAL_COMPLETED | User: TXN*** | Withdrawal transaction processed successfully
+2025-06-22T20:01:54.029+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.029+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.029+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.029+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.029+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.029+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.030+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-7] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Response: 201 CREATED - Withdrawal successful, Transaction ID: 2
+2025-06-22T20:01:54.030+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:54.030+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.620+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Request: POST /api/transactions/transfer - From: 1 to: 2, Amount: [200.00]
+2025-06-22T20:01:59.621+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : 🚀 STARTING: TransactionService.transfer() with params: [from=[ACCOUNT_MASKED], to=[ACCOUNT_MASKED], amount=[AMOUNT_MASKED]]
+2025-06-22T20:01:59.621+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ℹ️  Processing transfer transaction between accounts
+2025-06-22T20:01:59.621+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.621+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.621+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.621+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.621+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.621+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.622+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ℹ️  Verifying source and destination accounts exist
+2025-06-22T20:01:59.622+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.622+05:30  WARN 79240 --- [transaction-service] [onPool-worker-2] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.639+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ℹ️  Account verification successful
+2025-06-22T20:01:59.639+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ℹ️  Debiting from source account
+2025-06-22T20:01:59.640+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.640+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.640+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.640+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.650+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ℹ️  Crediting to destination account
+2025-06-22T20:01:59.651+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.651+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.661+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ✅ SUCCESS: TransactionService.transfer() completed in 39ms - Result: [Transfer completed]
+2025-06-22T20:01:59.661+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : 🏦 BANKING_EVENT: TRANSFER_COMPLETED | User: TXN*** | Money transfer processed successfully
+2025-06-22T20:01:59.662+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-8] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Response: 201 CREATED - Transfer successful, Transaction ID: 3
+2025-06-22T20:01:59.662+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.662+05:30  WARN 79240 --- [transaction-service] [onPool-worker-3] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.663+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.664+05:30  WARN 79240 --- [transaction-service] [onPool-worker-1] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.664+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:01:59.664+05:30  WARN 79240 --- [transaction-service] [onPool-worker-4] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:02:22.631+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:04:58.702+05:30  INFO 79240 --- [transaction-service] [io-8083-exec-10] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Request: GET /api/transactions/1
+2025-06-22T20:04:58.704+05:30  WARN 79240 --- [transaction-service] [onPool-worker-5] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:04:58.704+05:30  WARN 79240 --- [transaction-service] [onPool-worker-5] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:04:58.757+05:30  INFO 79240 --- [transaction-service] [io-8083-exec-10] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Response: 200 OK - Transaction retrieved successfully
+2025-06-22T20:04:58.758+05:30  WARN 79240 --- [transaction-service] [onPool-worker-5] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:04:58.758+05:30  WARN 79240 --- [transaction-service] [onPool-worker-5] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:05:36.578+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-2] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Request: GET /api/transactions/account/1
+2025-06-22T20:05:36.580+05:30  WARN 79240 --- [transaction-service] [onPool-worker-6] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:05:36.580+05:30  WARN 79240 --- [transaction-service] [onPool-worker-6] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:05:36.646+05:30  INFO 79240 --- [transaction-service] [nio-8083-exec-2] com.banking.transaction.util.AppLogger   : ℹ️  HTTP Response: 200 OK - Retrieved 3 transactions for account
+2025-06-22T20:05:36.646+05:30  WARN 79240 --- [transaction-service] [onPool-worker-6] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:05:36.646+05:30  WARN 79240 --- [transaction-service] [onPool-worker-6] c.b.t.config.FeignJwtInterceptor         : FeignJwtInterceptor: No request attributes found
+2025-06-22T20:05:36.654+05:30  WARN 79240 --- [transaction-service] [nio-8083-exec-2] PageModule$PlainPageSerializationWarning : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2025-06-22T20:07:22.622+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:12:22.619+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:17:22.614+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:22:22.598+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:27:22.598+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:32:22.594+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:37:22.592+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:42:22.564+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:47:22.556+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:52:22.554+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T20:57:22.547+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:02:22.542+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:07:22.520+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:12:22.509+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:17:22.503+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:22:22.498+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:27:22.494+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:32:22.491+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:37:22.488+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:42:22.501+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:47:22.500+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:52:22.497+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T21:57:22.507+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:02:22.512+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:07:22.504+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:12:22.501+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:17:22.494+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:22:22.492+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:27:22.493+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:32:22.493+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:37:22.487+05:30  INFO 79240 --- [transaction-service] [trap-executor-0] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-06-22T22:39:19.312+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application TRANSACTION-SERVICE with eureka with status DOWN
+2025-06-22T22:39:19.313+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1750612159313, current=DOWN, previous=UP]
+2025-06-22T22:39:19.315+05:30  INFO 79240 --- [transaction-service] [nfoReplicator-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TRANSACTION-SERVICE/192.168.0.118:transaction-service:8083: registering service...
+2025-06-22T22:39:19.350+05:30  INFO 79240 --- [transaction-service] [nfoReplicator-0] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TRANSACTION-SERVICE/192.168.0.118:transaction-service:8083 - registration status: 204
+2025-06-22T22:39:19.410+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-06-22T22:39:19.446+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-06-22T22:39:19.453+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-06-22T22:39:19.454+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2025-06-22T22:39:22.466+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2025-06-22T22:39:22.488+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=Connection pool shut down stacktrace=java.lang.IllegalStateException: Connection pool shut down
+	at org.apache.hc.core5.util.Asserts.check(Asserts.java:38)
+	at org.apache.hc.core5.pool.StrictConnPool.lease(StrictConnPool.java:176)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.lease(PoolingHttpClientConnectionManager.java:297)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.acquireEndpoint(InternalExecRuntime.java:103)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:125)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:113)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:116)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:99)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.cancel(RestTemplateEurekaHttpClient.java:87)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:91)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71)
+	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:916)
+	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:892)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:415)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:239)
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:202)
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.run(DisposableBeanAdapter.java:195)
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.destroy(GenericScope.java:389)
+	at org.springframework.cloud.context.scope.GenericScope.destroy(GenericScope.java:136)
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:211)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroyBean(DefaultSingletonBeanRegistry.java:587)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingleton(DefaultSingletonBeanRegistry.java:559)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingleton(DefaultListableBeanFactory.java:1202)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingletons(DefaultSingletonBeanRegistry.java:520)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingletons(DefaultListableBeanFactory.java:1195)
+	at org.springframework.context.support.AbstractApplicationContext.destroyBeans(AbstractApplicationContext.java:1186)
+	at org.springframework.context.support.AbstractApplicationContext.doClose(AbstractApplicationContext.java:1147)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.doClose(ServletWebServerApplicationContext.java:174)
+	at org.springframework.context.support.AbstractApplicationContext.close(AbstractApplicationContext.java:1093)
+	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:145)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:114)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2025-06-22T22:39:22.491+05:30  WARN 79240 --- [transaction-service] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: Connection pool shut down
+2025-06-22T22:39:22.517+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=Connection pool shut down stacktrace=java.lang.IllegalStateException: Connection pool shut down
+	at org.apache.hc.core5.util.Asserts.check(Asserts.java:38)
+	at org.apache.hc.core5.pool.StrictConnPool.lease(StrictConnPool.java:176)
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.lease(PoolingHttpClientConnectionManager.java:297)
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.acquireEndpoint(InternalExecRuntime.java:103)
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:125)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:113)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:152)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:116)
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51)
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:170)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87)
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55)
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183)
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:99)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:70)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:112)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateTransportClientFactory.lambda$restTemplate$0(RestTemplateTransportClientFactory.java:143)
+	at org.springframework.http.client.InterceptingClientHttpRequest$InterceptingRequestExecution.execute(InterceptingClientHttpRequest.java:88)
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:72)
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:48)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:66)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:889)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:790)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:672)
+	at org.springframework.cloud.netflix.eureka.http.RestTemplateEurekaHttpClient.cancel(RestTemplateEurekaHttpClient.java:87)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:121)
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:80)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74)
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71)
+	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:916)
+	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:892)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:415)
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:239)
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:202)
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.run(DisposableBeanAdapter.java:195)
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.destroy(GenericScope.java:389)
+	at org.springframework.cloud.context.scope.GenericScope.destroy(GenericScope.java:136)
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:211)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroyBean(DefaultSingletonBeanRegistry.java:587)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingleton(DefaultSingletonBeanRegistry.java:559)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingleton(DefaultListableBeanFactory.java:1202)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingletons(DefaultSingletonBeanRegistry.java:520)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingletons(DefaultListableBeanFactory.java:1195)
+	at org.springframework.context.support.AbstractApplicationContext.destroyBeans(AbstractApplicationContext.java:1186)
+	at org.springframework.context.support.AbstractApplicationContext.doClose(AbstractApplicationContext.java:1147)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.doClose(ServletWebServerApplicationContext.java:174)
+	at org.springframework.context.support.AbstractApplicationContext.close(AbstractApplicationContext.java:1093)
+	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:145)
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:114)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2025-06-22T22:39:22.518+05:30  WARN 79240 --- [transaction-service] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: Connection pool shut down
+2025-06-22T22:39:22.520+05:30 ERROR 79240 --- [transaction-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TRANSACTION-SERVICE/192.168.0.118:transaction-service:8083 - de-registration failedCannot execute request on any known server
+
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112) ~[eureka-client-2.0.2.jar:2.0.2]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.2.jar:2.0.2]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.2.jar:2.0.2]
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:77) ~[eureka-client-2.0.2.jar:2.0.2]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.2.jar:2.0.2]
+	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:916) ~[eureka-client-2.0.2.jar:2.0.2]
+	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:892) ~[eureka-client-2.0.2.jar:2.0.2]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:415) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:239) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:202) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.run(DisposableBeanAdapter.java:195) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.destroy(GenericScope.java:389) ~[spring-cloud-context-4.1.2.jar:4.1.2]
+	at org.springframework.cloud.context.scope.GenericScope.destroy(GenericScope.java:136) ~[spring-cloud-context-4.1.2.jar:4.1.2]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:211) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroyBean(DefaultSingletonBeanRegistry.java:587) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingleton(DefaultSingletonBeanRegistry.java:559) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingleton(DefaultListableBeanFactory.java:1202) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingletons(DefaultSingletonBeanRegistry.java:520) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingletons(DefaultListableBeanFactory.java:1195) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.context.support.AbstractApplicationContext.destroyBeans(AbstractApplicationContext.java:1186) ~[spring-context-6.1.8.jar:6.1.8]
+	at org.springframework.context.support.AbstractApplicationContext.doClose(AbstractApplicationContext.java:1147) ~[spring-context-6.1.8.jar:6.1.8]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.doClose(ServletWebServerApplicationContext.java:174) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.context.support.AbstractApplicationContext.close(AbstractApplicationContext.java:1093) ~[spring-context-6.1.8.jar:6.1.8]
+	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:145) ~[spring-boot-3.3.0.jar:3.3.0]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:114) ~[spring-boot-3.3.0.jar:3.3.0]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2025-06-22T22:39:22.638+05:30  INFO 79240 --- [transaction-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient

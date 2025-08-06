@@ -1,0 +1,11 @@
+com.banking.loan
+com.banking.loan.client
+com.banking.loan.config
+com.banking.loan.controller
+com.banking.loan.dto
+com.banking.loan.dto.logging
+com.banking.loan.entity
+com.banking.loan.mapper
+com.banking.loan.repository
+com.banking.loan.service
+com.banking.loan.util

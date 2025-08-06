@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<javadocOptions>
+  <groups>
+    <group>
+      <title>Core Services</title>
+      <packages>com.banking.user*:com.banking.account*:com.banking.transaction*:com.banking.loan*</packages>
+    </group>
+    <group>
+      <title>Infrastructure</title>
+      <packages>com.banking.eureka*:com.banking.gateway*:com.banking.logging*</packages>
+    </group>
+  </groups>
+  <docletArtifacts>
+    <docletArtifact />
+  </docletArtifacts>
+  <tagletArtifacts>
+    <tagletArtifact />
+  </tagletArtifacts>
+  <links>
+    <link>https://docs.oracle.com/en/java/javase/21/docs/api/</link>
+    <link>https://docs.spring.io/spring-framework/docs/6.1.x/javadoc-api/</link>
+    <link>https://docs.spring.io/spring-security/site/docs/6.3.x/api/</link>
+    <link>https://docs.spring.io/spring-data/jpa/docs/3.3.x/api/</link>
+  </links>
+  <javadocResourcesDirectory>src/main/javadoc</javadocResourcesDirectory>
+</javadocOptions>

@@ -1,0 +1,926 @@
+{
+  "info": {
+    "_postman_id": "e2e-tests",
+    "name": "Banking Microservices - End-to-End Tests",
+    "description": "Complete end-to-end test suite for the entire Banking Microservices ecosystem including logging integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. System Health Checks",
+      "item": [
+        {
+          "name": "Eureka Server Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Eureka server is healthy', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{eurekaUrl}}",
+              "host": ["{{eurekaUrl}}"]
+            }
+          }
+        },
+        {
+          "name": "Config Server Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Config server is healthy', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{configServerUrl}}/actuator/health",
+              "host": ["{{configServerUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "API Gateway Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('API Gateway is healthy', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "User Service Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User service is healthy', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{userServiceUrl}}/actuator/health",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Account Service Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Account service is healthy', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountServiceUrl}}/actuator/health",
+              "host": ["{{accountServiceUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Transaction Service Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Transaction service is healthy', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionServiceUrl}}/actuator/health",
+              "host": ["{{transactionServiceUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Logging Service Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Logging service is healthy', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{loggingServiceUrl}}/actuator/health",
+              "host": ["{{loggingServiceUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. User Management Flow",
+      "item": [
+        {
+          "name": "Register New User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User registration successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('userId', responseJson.userId);",
+                  "    pm.collectionVariables.set('token', responseJson.token);",
+                  "    ",
+                  "    pm.test('Response contains user ID and token', function () {",
+                  "        pm.expect(responseJson).to.have.property('userId');",
+                  "        pm.expect(responseJson).to.have.property('token');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"e2euser{{$timestamp}}\",\n  \"email\": \"e2euser{{$timestamp}}@example.com\",\n  \"password\": \"password123\",\n  \"firstName\": \"E2E\",\n  \"lastName\": \"TestUser\",\n  \"phoneNumber\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('token', responseJson.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"e2euser\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Account Management Flow",
+      "item": [
+        {
+          "name": "Create Savings Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Account creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('savingsAccountId', responseJson.id);",
+                  "    ",
+                  "    pm.test('Account has correct details', function () {",
+                  "        pm.expect(responseJson.accountType).to.eql('SAVINGS');",
+                  "        pm.expect(responseJson.balance).to.eql(1000);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{userId}},\n  \"accountType\": \"SAVINGS\",\n  \"currency\": \"USD\",\n  \"initialBalance\": 1000.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Create Checking Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Account creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('checkingAccountId', responseJson.id);",
+                  "    ",
+                  "    pm.test('Account has correct details', function () {",
+                  "        pm.expect(responseJson.accountType).to.eql('CHECKING');",
+                  "        pm.expect(responseJson.balance).to.eql(500);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{userId}},\n  \"accountType\": \"CHECKING\",\n  \"currency\": \"USD\",\n  \"initialBalance\": 500.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get User Accounts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Get accounts successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('User has two accounts', function () {",
+                  "    var accounts = pm.response.json();",
+                  "    pm.expect(accounts).to.have.lengthOf(2);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/user/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "user", "{{userId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Transaction Flow",
+      "item": [
+        {
+          "name": "Make Withdrawal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Withdrawal successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('withdrawalId', responseJson.id);",
+                  "    ",
+                  "    pm.test('Transaction has correct details', function () {",
+                  "        pm.expect(responseJson.transactionType).to.eql('WITHDRAWAL');",
+                  "        pm.expect(responseJson.amount).to.eql(100);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromAccountId\": {{savingsAccountId}},\n  \"amount\": 100.00,\n  \"transactionType\": \"WITHDRAWAL\",\n  \"description\": \"E2E Test withdrawal\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Make Deposit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Deposit successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('depositId', responseJson.id);",
+                  "    ",
+                  "    pm.test('Transaction has correct details', function () {",
+                  "        pm.expect(responseJson.transactionType).to.eql('DEPOSIT');",
+                  "        pm.expect(responseJson.amount).to.eql(200);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"toAccountId\": {{checkingAccountId}},\n  \"amount\": 200.00,\n  \"transactionType\": \"DEPOSIT\",\n  \"description\": \"E2E Test deposit\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Make Transfer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Transfer successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('transferId', responseJson.id);",
+                  "    ",
+                  "    pm.test('Transaction has correct details', function () {",
+                  "        pm.expect(responseJson.transactionType).to.eql('TRANSFER');",
+                  "        pm.expect(responseJson.amount).to.eql(150);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromAccountId\": {{savingsAccountId}},\n  \"toAccountId\": {{checkingAccountId}},\n  \"amount\": 150.00,\n  \"transactionType\": \"TRANSFER\",\n  \"description\": \"E2E Test transfer\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Logging Integration Verification",
+      "item": [
+        {
+          "name": "Verify Account Service Logs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Logs retrieved successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Account service logs are present', function () {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.content).to.be.an('array');",
+                  "    ",
+                  "    var accountServiceLogs = responseJson.content.filter(log => log.serviceName === 'account-service');",
+                  "    pm.expect(accountServiceLogs.length).to.be.greaterThan(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{loggingServiceUrl}}/api/logs/service/account-service?page=0&size=20",
+              "host": ["{{loggingServiceUrl}}"],
+              "path": ["api", "logs", "service", "account-service"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verify Transaction Service Logs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Logs retrieved successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Transaction service logs are present', function () {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.content).to.be.an('array');",
+                  "    ",
+                  "    var transactionServiceLogs = responseJson.content.filter(log => log.serviceName === 'transaction-service');",
+                  "    pm.expect(transactionServiceLogs.length).to.be.greaterThan(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{loggingServiceUrl}}/api/logs/service/transaction-service?page=0&size=20",
+              "host": ["{{loggingServiceUrl}}"],
+              "path": ["api", "logs", "service", "transaction-service"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verify User Logs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User logs retrieved successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('User specific logs are present', function () {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.expect(responseJson.content).to.be.an('array');",
+                  "    ",
+                  "    var userLogs = responseJson.content.filter(log => log.userId === parseInt(pm.collectionVariables.get('userId')));",
+                  "    pm.expect(userLogs.length).to.be.greaterThan(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{loggingServiceUrl}}/api/logs/user/{{userId}}?page=0&size=20",
+              "host": ["{{loggingServiceUrl}}"],
+              "path": ["api", "logs", "user", "{{userId}}"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit Manual Log Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Manual log submission successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceName\": \"e2e-test\",\n  \"logLevel\": \"INFO\",\n  \"message\": \"E2E test completed successfully for user {{userId}}\",\n  \"userId\": {{userId}},\n  \"correlationId\": \"e2e-test-{{$timestamp}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}"
+            },
+            "url": {
+              "raw": "{{loggingServiceUrl}}/api/logs",
+              "host": ["{{loggingServiceUrl}}"],
+              "path": ["api", "logs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Final Verification",
+      "item": [
+        {
+          "name": "Verify Final Account Balances",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Account balance verification successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Savings account balance is correct', function () {",
+                  "    var responseJson = pm.response.json();",
+                  "    // Started with 1000, withdrew 100, transferred 150 out = 750",
+                  "    pm.expect(responseJson.balance).to.eql(750);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{savingsAccountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{savingsAccountId}}"]
+            }
+          }
+        },
+        {
+          "name": "Verify Checking Account Balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Account balance verification successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Checking account balance is correct', function () {",
+                  "    var responseJson = pm.response.json();",
+                  "    // Started with 500, deposited 200, received transfer 150 = 850",
+                  "    pm.expect(responseJson.balance).to.eql(850);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{checkingAccountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{checkingAccountId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Logging Statistics",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Logging statistics retrieved', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Statistics show activity', function () {",
+                  "    var stats = pm.response.json();",
+                  "    pm.expect(stats.totalLogs).to.be.greaterThan(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{loggingServiceUrl}}/api/logs/stats",
+              "host": ["{{loggingServiceUrl}}"],
+              "path": ["api", "logs", "stats"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "eurekaUrl",
+      "value": "http://localhost:8761",
+      "type": "string"
+    },
+    {
+      "key": "configServerUrl",
+      "value": "http://localhost:8888",
+      "type": "string"
+    },
+    {
+      "key": "userServiceUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "accountServiceUrl",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "transactionServiceUrl",
+      "value": "http://localhost:8083",
+      "type": "string"
+    },
+    {
+      "key": "loggingServiceUrl",
+      "value": "http://localhost:8084",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "savingsAccountId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "checkingAccountId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "withdrawalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "depositId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transferId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

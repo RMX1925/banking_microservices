@@ -1,0 +1,231 @@
+{
+  "info": {
+    "_postman_id": "logging-service-tests",
+    "name": "Banking Microservices - Logging Service",
+    "description": "Complete test suite for the Logging Service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/actuator/health",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["actuator", "health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Log Entry (Sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceName\": \"test-service\",\n  \"logLevel\": \"INFO\",\n  \"message\": \"Test log entry from Postman\",\n  \"userId\": 123,\n  \"correlationId\": \"postman-test-{{$timestamp}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}"
+        },
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Log Entry (Async)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceName\": \"async-test-service\",\n  \"logLevel\": \"ERROR\",\n  \"message\": \"Async test error log from Postman\",\n  \"userId\": 456,\n  \"correlationId\": \"postman-async-{{$timestamp}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\"\n}"
+        },
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/async",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "async"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Logs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs?page=0&size=20",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs"],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Logs by Service",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/service/account-service",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "service", "account-service"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Logs by Log Level",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/level/ERROR",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "level", "ERROR"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Logs by User ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/user/123",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "user", "123"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Logs by Correlation ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/correlation/postman-test-123",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "correlation", "postman-test-123"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Logs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/search?query=error&page=0&size=10",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "search"],
+          "query": [
+            {
+              "key": "query",
+              "value": "error"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Logs by Date Range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/date-range?startDate=2025-06-15T00:00:00&endDate=2025-06-15T23:59:59",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "date-range"],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2025-06-15T00:00:00"
+            },
+            {
+              "key": "endDate",
+              "value": "2025-06-15T23:59:59"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Logging Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/stats",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "stats"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cleanup Old Logs",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{loggingServiceUrl}}/api/logs/cleanup?days=30",
+          "host": ["{{loggingServiceUrl}}"],
+          "path": ["api", "logs", "cleanup"],
+          "query": [
+            {
+              "key": "days",
+              "value": "30"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "loggingServiceUrl",
+      "value": "http://localhost:8084",
+      "type": "string"
+    }
+  ]
+}

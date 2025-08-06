@@ -1,0 +1,263 @@
+{
+  "info": {
+    "_postman_id": "transaction-service-tests",
+    "name": "Banking Microservices - Transaction Service",
+    "description": "Complete test suite for the Transaction Service API with Logging Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{transactionServiceUrl}}/actuator/health",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["actuator", "health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Process Deposit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "    pm.environment.set('transaction_id', response.id);",
+              "    pm.environment.set('reference_number', response.referenceNumber);",
+              "    pm.test('Deposit processed successfully', function () {",
+              "        pm.expect(response.transactionType).to.equal('DEPOSIT');",
+              "        pm.expect(response.status).to.equal('COMPLETED');",
+              "        pm.expect(response.amount).to.equal(500);",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": {{account_id}},\n  \"amount\": 500.00,\n  \"description\": \"Salary deposit via Postman\"\n}"
+        },
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions/deposit",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["api", "transactions", "deposit"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Process Withdrawal",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "    pm.test('Withdrawal processed successfully', function () {",
+              "        pm.expect(response.transactionType).to.equal('WITHDRAWAL');",
+              "        pm.expect(response.status).to.equal('COMPLETED');",
+              "        pm.expect(response.amount).to.equal(200);",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": {{account_id}},\n  \"amount\": 200.00,\n  \"description\": \"ATM withdrawal via Postman\"\n}"
+        },
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions/withdraw",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["api", "transactions", "withdraw"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Process Transfer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const response = pm.response.json();",
+              "    pm.test('Transfer processed successfully', function () {",
+              "        pm.expect(response.transactionType).to.equal('TRANSFER');",
+              "        pm.expect(response.status).to.equal('COMPLETED');",
+              "        pm.expect(response.amount).to.equal(100);",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountId\": {{account_id}},\n  \"toAccountId\": {{to_account_id}},\n  \"amount\": 100.00,\n  \"description\": \"Transfer via Postman\"\n}"
+        },
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions/transfer",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["api", "transactions", "transfer"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transaction by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions/{{transaction_id}}",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["api", "transactions", "{{transaction_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transaction by Reference",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions/reference/{{reference_number}}",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["api", "transactions", "reference", "{{reference_number}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transactions by Account",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions/account/{{account_id}}?page=0&size=20",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["api", "transactions", "account", "{{account_id}}"],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transaction History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions/account/{{account_id}}/history?startDate=2025-06-15T00:00:00&endDate=2025-06-15T23:59:59",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": [
+            "api",
+            "transactions",
+            "account",
+            "{{account_id}}",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2025-06-15T00:00:00"
+            },
+            {
+              "key": "endDate",
+              "value": "2025-06-15T23:59:59"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Transactions (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{transactionServiceUrl}}/api/transactions",
+          "host": ["{{transactionServiceUrl}}"],
+          "path": ["api", "transactions"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "transactionServiceUrl",
+      "value": "http://localhost:8083",
+      "type": "string"
+    },
+    {
+      "key": "account_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "to_account_id",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "transaction_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "reference_number",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

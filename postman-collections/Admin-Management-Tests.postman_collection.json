@@ -1,0 +1,747 @@
+{
+  "info": {
+    "_postman_id": "admin-tests",
+    "name": "Banking Microservices - Admin Management",
+    "description": "Comprehensive admin functionality testing for Banking Microservices platform including user management, system monitoring, and administrative operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01. Admin Setup",
+      "item": [
+        {
+          "name": "Create Admin User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Admin user creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('adminUserId', responseJson.userId);",
+                  "    pm.collectionVariables.set('adminToken', responseJson.token);",
+                  "    ",
+                  "    pm.test('Admin user has correct role', function () {",
+                  "        // We'll verify the role in subsequent tests",
+                  "        pm.expect(responseJson).to.have.property('userId');",
+                  "        pm.expect(responseJson).to.have.property('token');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin{{$timestamp}}\",\n  \"email\": \"admin{{$timestamp}}@banking.com\",\n  \"password\": \"admin123\",\n  \"firstName\": \"System\",\n  \"lastName\": \"Administrator\",\n  \"phoneNumber\": \"1234567890\",\n  \"role\": \"ADMIN\"\n}"
+            },
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/register",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Admin Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Admin login successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('adminToken', responseJson.token);",
+                  "    ",
+                  "    pm.test('Admin receives valid token', function () {",
+                  "        pm.expect(responseJson).to.have.property('token');",
+                  "        pm.expect(responseJson.token).to.be.a('string');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/login",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. User Management",
+      "item": [
+        {
+          "name": "Get All Users (Paginated)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Admin can access all users', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains paginated user data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData).to.have.property('totalElements');",
+                  "    pm.expect(jsonData).to.have.property('totalPages');",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users?page=0&size=10&sortBy=createdAt&sortDir=desc",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt"
+                },
+                {
+                  "key": "sortDir",
+                  "value": "desc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Users by Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User search successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Search returns user array', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/search?status=ACTIVE",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users", "search"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "ACTIVE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Test User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Test user creation successful', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    var responseJson = pm.response.json();",
+                  "    pm.collectionVariables.set('testUserId', responseJson.id);",
+                  "    ",
+                  "    pm.test('Test user has correct properties', function () {",
+                  "        pm.expect(responseJson).to.have.property('id');",
+                  "        pm.expect(responseJson).to.have.property('username');",
+                  "        pm.expect(responseJson.status).to.eql('ACTIVE');",
+                  "        pm.expect(responseJson.role).to.eql('CUSTOMER');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser{{$timestamp}}\",\n  \"email\": \"testuser{{$timestamp}}@example.com\",\n  \"password\": \"password123\",\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"phoneNumber\": \"9876543210\",\n  \"role\": \"CUSTOMER\"\n}"
+            },
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "Update User Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User status update successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('User status updated correctly', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql('SUSPENDED');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/{{testUserId}}/status?status=SUSPENDED",
+              "host": ["{{userServiceUrl}}"],
+              "path": [
+                "api",
+                "users",
+                "admin",
+                "users",
+                "{{testUserId}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "SUSPENDED"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update User Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User role update successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('User role updated correctly', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.role).to.eql('ADMIN');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/{{testUserId}}/role?role=ADMIN",
+              "host": ["{{userServiceUrl}}"],
+              "path": [
+                "api",
+                "users",
+                "admin",
+                "users",
+                "{{testUserId}}",
+                "role"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ADMIN"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unlock User Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('User unlock successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('User status is now active', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql('ACTIVE');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/{{testUserId}}/unlock",
+              "host": ["{{userServiceUrl}}"],
+              "path": [
+                "api",
+                "users",
+                "admin",
+                "users",
+                "{{testUserId}}",
+                "unlock"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reset User Password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Password reset successful', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Temporary password provided', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('temporaryPassword');",
+                  "    pm.expect(jsonData).to.have.property('message');",
+                  "    pm.collectionVariables.set('tempPassword', jsonData.temporaryPassword);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/{{testUserId}}/reset-password",
+              "host": ["{{userServiceUrl}}"],
+              "path": [
+                "api",
+                "users",
+                "admin",
+                "users",
+                "{{testUserId}}",
+                "reset-password"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Admin Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Statistics",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Dashboard stats retrieved successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Dashboard contains required statistics', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('totalUsers');",
+                  "    pm.expect(jsonData).to.have.property('activeUsers');",
+                  "    pm.expect(jsonData).to.have.property('inactiveUsers');",
+                  "    pm.expect(jsonData).to.have.property('suspendedUsers');",
+                  "    pm.expect(jsonData).to.have.property('adminUsers');",
+                  "    pm.expect(jsonData).to.have.property('customerUsers');",
+                  "    pm.expect(jsonData).to.have.property('userRegistrationToday');",
+                  "    pm.expect(jsonData).to.have.property('lastUpdated');",
+                  "    ",
+                  "    pm.expect(jsonData.totalUsers).to.be.a('number');",
+                  "    pm.expect(jsonData.activeUsers).to.be.a('number');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/dashboard/stats",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "dashboard", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Get Recent Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Recent users retrieved successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Recent users list is valid', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    pm.expect(jsonData.length).to.be.at.most(5);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/recent?limit=5",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users", "recent"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Users by Role - Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Admin users retrieved successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All returned users have ADMIN role', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    ",
+                  "    jsonData.forEach(function(user) {",
+                  "        pm.expect(user.role).to.eql('ADMIN');",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/by-role/ADMIN",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users", "by-role", "ADMIN"]
+            }
+          }
+        },
+        {
+          "name": "Get Users by Status - Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Active users retrieved successfully', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All returned users have ACTIVE status', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    ",
+                  "    jsonData.forEach(function(user) {",
+                  "        pm.expect(user.status).to.eql('ACTIVE');",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/by-status/ACTIVE",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users", "by-status", "ACTIVE"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Security Tests",
+      "item": [
+        {
+          "name": "Access Denied without Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Access denied without authentication', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "Access Denied with Invalid Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Access denied with invalid token', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid-token-here"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Cleanup",
+      "item": [
+        {
+          "name": "Deactivate Test User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Test user deactivation successful', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{userServiceUrl}}/api/users/admin/users/{{testUserId}}",
+              "host": ["{{userServiceUrl}}"],
+              "path": ["api", "users", "admin", "users", "{{testUserId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "userServiceUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tempPassword",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"com.banking.gateway","l":"ApiGatewayApplication"},{"p":"com.banking.gateway.config","l":"SecurityConfig"}];updateSearchResults();

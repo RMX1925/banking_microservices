@@ -1,0 +1,12 @@
+com.banking.account
+com.banking.account.client
+com.banking.account.config
+com.banking.account.controller
+com.banking.account.dto
+com.banking.account.dto.logging
+com.banking.account.entity
+com.banking.account.exception
+com.banking.account.mapper
+com.banking.account.repository
+com.banking.account.service
+com.banking.account.util
